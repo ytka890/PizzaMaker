@@ -1,8 +1,6 @@
 import time
 
-import main
-from main import *
-from SCYFR import *
+import inform
 
 def decorator(inputer):
     def outer(*args, **kwargs):
@@ -55,13 +53,31 @@ def ask_sec_menu_choice():
         print("Ошибка введите число")
         return None
 
+
+def show_drinks_menu1(*args):
+    import controller
+    print("___Карта_напитков___")
+    controller.fordrinks(*args)
+
+show_drinks_menu1(1, 2)
+
+
+
 def show_pizza_menu():
-  for name, price in main.Pizza.items():
+  for name, price in inform.Pizza.items():
     print(f" - {name}: {price} руб.")
 
 
 def ask_pizza_choice():
-    return input('Ваш выбор: ').strip().capitalize()
+    raw_list = input('Ваш выбор: ').split(",")
+    clean_list = []
+
+    for item in raw_list:
+        clean_word = item.strip().capitalize()
+        clean_list.append(clean_word)
+
+    return clean_list
+
 
 def ask_menu_choice():
     return input('Ваш выбор: ').strip()
@@ -121,4 +137,3 @@ def ask_credentials():
   login = input("Введите логин: ").strip()
   password = input("Введите пароль: ").strip()
   return login, password
-
