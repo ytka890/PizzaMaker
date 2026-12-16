@@ -75,14 +75,15 @@ def menu_two():
     else:
         print("Неизвестная команда")
 
+
 def run_robot():
     import views
     current_user = auth_user()
-        if not current_user:
+    if not current_user:
             views.show_message('Выключение системы...')
             return
-        views.show_menu()
-        while True:
+    views.show_menu()
+    while True:
                 choice = views.ask_menu_choice()
                 if choice == '1':
                     menu_two()
@@ -102,31 +103,36 @@ def run_robot():
                 views.show_menu()
 
 def auth_user():
-  import views
-  while True:
-    views.show_auth_menu()
-    choice = views.ask_menu_choice()
-    if choice == '1':
-      login, password = views.ask_credentials()
-      ok, msg = SCYFR.login_user(login, password)
-      if ok:
-        views.show_message(msg)
-        return login
-      views.show_error(msg)
-    elif choice == '2':
-      login, password = views.ask_credentials()
-      if not login or not password:
-        views.show_error('Логин и пароль не могут быть пустыми')
-        continue
-      ok, msg = SCYFR.register_user(login, password)
-      if ok:
-        views.show_message(msg)
-        return login
-      views.show_error(msg)
-    elif choice == '0':
-      return None
-    else:
-      views.show_error('Неизвестная команда')
+    import views
+    while True:
+        views.show_auth_menu()
+        choice = views.ask_menu_choice()
+        if choice == '1':
+            login, password = views.ask_credentials()
+            ok, msg = SCYFR.login_user(login, password)
+            if ok:
+                views.show_message(msg)
+                return login
+            views.show_error(msg)
+        elif choice == '2':
+            age = views.ask_age()
+            if age is None or age < 14:
+                views.show_error('Доступ запрещён по возрастному ограничению (от 14 лет).')
+                return None
+            login, password = views.ask_credentials()
+            if not login or not password:
+                views.show_error('Логин и пароль не могут быть пустыми')
+                continue
+            ok, msg = SCYFR.register_user(login, password)
+            if ok:
+                views.show_message(msg)
+                return login
+            views.show_error(msg)
+        elif choice == '0':
+            return None
+        else:
+            views.show_error('Неизвестная команда')
+
 
 def fordrinks(*args):
     counter = 1
