@@ -54,12 +54,7 @@ def ask_sec_menu_choice():
         return None
 
 
-def show_drinks_menu1(*args):
-    import controller
-    print("___Карта_напитков___")
-    controller.fordrinks(*args)
 
-show_drinks_menu1(1, 2)
 
 
 
