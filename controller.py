@@ -12,7 +12,7 @@ def get_drink_categories(age):
 def fordrinks(*args):
     available_drinks = {}
     counter = 1
-    print("\n--- Доступные напитки ---")
+    print("--- Доступные напитки ---")
     for category in args:
         category_drinks = inform.drinks.get(category, {})
         for name, price in category_drinks.items():
