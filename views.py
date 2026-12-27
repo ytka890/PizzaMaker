@@ -55,6 +55,17 @@ def ask_sec_menu_choice():
 
 
 
+def ask_age():
+    try:
+        return int(input("Введите ваш возраст: ").strip())
+    except ValueError:
+        return None
+
+def ask_drink_choice():
+    raw = input("Введите названия напитков через запятую (или Enter, чтобы пропустить): ").strip()
+    if not raw:
+        return []
+    return [item.strip().capitalize() for item in raw.split(",") if item.strip()]
 
 
 
